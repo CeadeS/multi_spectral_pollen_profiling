@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-spectral-pollen-profiling"
+version = "1.0.0"
+description = "CNN training and evaluation for pollen classification from multispectral imaging flow cytometry images"
+readme = "README.md"
+license = {text = "BSD-3-Clause"}
+authors = [{name = "Martin Hofmann", email = "Martin.Hofmann@tu-ilmenau.de"}]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "torchvision>=0.16",
+    "numpy",
+    "pandas",
+    "pillow",
+    "tifffile",
+    "openpyxl",
+    "tqdm",
+    "rgb-tranform @ git+https://github.com/CeadeS/RGBTransform",
+    "imagezipdataset @ git+https://github.com/CeadeS/ImageZipDataset",
+]
+
+[project.optional-dependencies]
+tune = ["ray[tune]>=2.7"]
+
+[project.scripts]
+train = "classify.train:train"
+
+[tool.setuptools]
+packages = ["classify"]
