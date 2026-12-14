@@ -4,7 +4,6 @@
 config = {'amp': True,
  'auto_augment': None,
  'batch_size': 64,
- 'bio': False,
  'cache_dataset': False,
  'cpus': 8,
  'cutmix_alpha': 0.2,

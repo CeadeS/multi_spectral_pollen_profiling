@@ -44,7 +44,7 @@ cd multi_spectral_pollen_profiling
 pip install -e .            # add [tune] for the hyperparameter search
 ```
 
-This also installs two helper packages:
+This also installs two helper packages (pinned to release `v0.1.0`):
 
 - [RGBTransform](https://github.com/CeadeS/RGBTransform): preprocessing of the
   multispectral TIFFs (removal of defective pixels, background subtraction, masking)
@@ -189,4 +189,5 @@ The training loop and several helpers in `classify/` (`trainfunc.py`, `presets.p
 
 ## License
 
-BSD 3-Clause, see [LICENSE](LICENSE).
+ISC, see [LICENSE](LICENSE). The parts adapted from torchvision keep their BSD 3-Clause
+notice, see [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).

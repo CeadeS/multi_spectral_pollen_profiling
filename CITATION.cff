@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "Multispectral pollen profiling: CNN training and evaluation for imaging flow cytometry pollen images"
+abstract: >-
+  Training and evaluation code for classifying pollen grains in honey from
+  multispectral imaging flow cytometry images with a Wide ResNet-50-2:
+  data preparation from annotation workbooks, the eight model configurations,
+  prediction of annotated test sets and complete sample measurements, and
+  accuracy summaries.
+authors:
+  - family-names: Hofmann
+    given-names: Martin
+    affiliation: Technische Universität Ilmenau
+version: 1.0.0
+license: ISC
+repository-code: "https://github.com/CeadeS/multi_spectral_pollen_profiling"
+keywords:
+  - pollen
+  - melissopalynology
+  - honey
+  - imaging flow cytometry
+  - multispectral imaging
+  - deep learning
+  - convolutional neural network

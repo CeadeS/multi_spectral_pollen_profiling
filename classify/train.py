@@ -180,10 +180,6 @@ def get_args_parser(add_help=True):
     )
     parser.add_argument("--im-dtype", default='np.uint8', type=str, help="usually 'np.uint8' but 'np.int32' for scientific tiffs, can be any. must eval to numpy dtype")
     parser.add_argument(
-        "--compet_learning", action="store_true",
-        help="Use competitive learning regularization: use args in compet.json"
-    )
-    parser.add_argument(
         "--stratified-sampling-groups", default=None, type=str,
         help="string must eval() to list of column names in meta data file"
     )
@@ -201,10 +197,6 @@ def get_args_parser(add_help=True):
 
     parser.add_argument(
         "--n-crossval", default=None, type=int, help="number of cross validation splits"
-    )
-
-    parser.add_argument(
-        "--make-bio", action="store_true", help="use Bionet Implementation"
     )
 
     parser.add_argument("--tune", action="store_true", help="Use parameter Tuning")

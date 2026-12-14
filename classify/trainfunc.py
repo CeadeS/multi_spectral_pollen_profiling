@@ -1,7 +1,5 @@
 from collections.abc import Sequence
 
-import json
-
 import datetime
 import numpy as np
 import os
@@ -20,7 +18,6 @@ from . import transforms
 from . import utils
 
 
-from .bio import convert_model_class as convert_model_class, invoke_bio_functions
 
 def train_one_epoch(model, criterion, optimizer, data_loader, device, epoch, args, model_ema=None, scaler=None,
                     num_classes=5):
@@ -55,8 +52,6 @@ def train_one_epoch(model, criterion, optimizer, data_loader, device, epoch, arg
                 # we should unscale the gradients of optimizer's assigned params if do gradient clipping
                 scaler.unscale_(optimizer)
                 nn.utils.clip_grad_norm_(model.parameters(), args.clip_grad_norm)
-            if args.bio:
-                invoke_bio_functions(model)
             scaler.step(optimizer)
             scaler.update()
         else:
@@ -253,9 +248,6 @@ def training(args, write_results_run_name=None):
 
     utils._print("Creating model", quiet=args.quiet)
     utils._print(f"{args.model}, weights={args.weights}", quiet=args.quiet)
-    if args.make_bio:
-        convert_model_class(torchvision.models.get_model(args.model, weights=args.weights,
-                                         num_classes=num_classes if args.weights is None else 1000))
     model = torchvision.models.get_model(args.model, weights=args.weights,
                                          num_classes=num_classes if args.weights is None else 1000)
 
@@ -289,16 +281,7 @@ def training(args, write_results_run_name=None):
     if args.distributed and args.sync_bn:
         model = torch.nn.SyncBatchNorm.convert_sync_batchnorm(model)
 
-    if args.compet_learning:
-        compet_config = json.load(open("compet.json"))
-        from .competLoss import get_compet_function
-
-        utils._print("Using Competitive Learning Regularization", quiet=args.quiet)
-        criterion1 = get_compet_function(**compet_config['compet_args']).apply
-        criterion2 = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing)
-        criterion = lambda x, y: criterion1(x) + criterion2(x, y)
-    else:
-        criterion = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing)
+    criterion = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing)
 
     custom_keys_weight_decay = []
     if args.bias_weight_decay is not None:
